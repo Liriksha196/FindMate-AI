@@ -1,156 +1,213 @@
-# 🔍 FindMate AI — Intelligent Lost & Found Web Application
+# FindMate AI – AI-Powered Lost and Found Management System
 
-FindMate AI is a modern, full-stack lost-and-found platform powered by a multi-agent AI architecture. It empowers communities and campuses to report lost or found belongings and leverages an explainable AI matching pipeline to reconnect owners with their items with transparent match rationales.
+FindMate AI is a web-based Lost and Found Management System designed to simplify the process of reporting, searching, and identifying potentially matching lost and found items.
 
----
+The project aims to make item recovery easier by bringing lost and found reports into a centralized platform. It is being developed with an AI-assisted matching approach to help users identify possible matches based on item details such as name, colour, location, and description.
 
-## 🏗️ Architecture Overview
+## Project Overview
 
+Losing personal belongings in colleges, institutions, and public spaces can be frustrating. Similarly, people who find misplaced belongings may not know how to reach their owners.
+
+FindMate AI addresses this problem by providing a centralized platform where users can:
+
+- Report lost items.
+- Report found items.
+- View submitted reports.
+- Explore potential matches between lost and found reports.
+
+The long-term goal is to introduce an intelligent, agent-based matching workflow that can retrieve relevant reports, compare item details, and rank potential matches.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend user interface |
+| JavaScript | Frontend functionality |
+| Python | Backend logic and matching components |
+| FastAPI | REST API development |
+| SQLite | Database management |
+| Streamlit | Initial application prototype |
+
+## System Architecture
+
+The project follows a frontend-backend architecture.
+
+```text
+             User
+              |
+              v
+       React Frontend
+              |
+              | HTTP / JSON
+              v
+        FastAPI Backend
+              |
+              v
+        SQLite Database
 ```
+
+The React frontend provides the user interface, while FastAPI handles backend requests and database operations. SQLite stores the lost and found reports.
+
+Python-based matching components are part of the planned intelligent matching workflow.
+
+## Main Features
+
+### 1. Dashboard
+Provides an overview of the Lost and Found Management System.
+
+### 2. Report Lost Items
+Allows users to submit details about items they have lost.
+
+### 3. Report Found Items
+Allows users to report items they have found.
+
+### 4. View Reports
+Provides an interface to view submitted lost and found reports.
+
+### 5. AI Matching – Planned Enhancement
+The matching workflow is intended to identify potential relationships between lost and found reports using item attributes such as:
+
+- Item name
+- Colour
+- Location
+- Description
+
+## Agent-Based Architecture – Future Development
+
+FindMate AI is being developed towards an agent-based architecture.
+
+The planned workflow consists of:
+
+1. **Coordinator Agent:** Coordinates the matching workflow and delegates tasks.
+2. **Search Agent:** Retrieves relevant candidate reports from the database.
+3. **Match Agent:** Compares item attributes and calculates similarity scores.
+4. **Ranking Agent:** Ranks potential matches based on their scores.
+
+The goal is to make the matching process more intelligent and explainable.
+
+## Project Structure
+
+```text
 FindMate AI/
-├── backend/                  # FastAPI REST API
-│   ├── main.py               # Application entrypoint & routes
-│   ├── database/             # SQLite connection & initialization
-│   ├── models/               # Pydantic validation schemas
-│   ├── services/             # Report CRUD operations
-│   ├── agents/               # Multi-agent AI pipeline
-│   │   ├── search_agent.py   # Candidate discovery & query agent
-│   │   ├── match_agent.py    # Multi-factor attribute similarity agent
-│   │   ├── ranking_agent.py  # Confidence scoring & ranking agent
-│   │   └── coordinator.py    # Master orchestrator
-│   └── requirements.txt      # Python dependencies
 │
-├── frontend/                 # React + Vite UI
-│   ├── src/
-│   │   ├── api/              # API communication client
-│   │   ├── components/       # Reusable UI cards & navbar
-│   │   └── pages/            # Dashboard, Forms, View, AI Matches
-│   └── package.json          # Node dependencies
-│
-├── legacy/                   # Preserved original Streamlit prototype
-│   ├── app.py
-│   ├── pages/
+├── agents/
+├── assets/
+├── backend/
 │   ├── agents/
-│   └── database/
+│   ├── database/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   └── main.py
 │
-├── lost_found.db             # Shared SQLite Database
-├── .gitignore
-└── README.md
+├── database/
+├── frontend/
+│   ├── public/
+│   └── src/
+│       ├── api/
+│       ├── assets/
+│       ├── components/
+│       ├── pages/
+│       └── services/
+│
+├── legacy/
+├── models/
+├── pages/
+├── utils/
+├── app.py
+├── README.md
+└── .gitignore
 ```
 
----
-
-## 🤖 Multi-Agent AI Workflow
-
-Instead of relying on simple substring matching, FindMate AI implements a modular, multi-agent pipeline:
-
-```mermaid
-flowchart LR
-    User([User]) --> Coordinator[Coordinator Agent]
-    Coordinator --> SearchAgent[Search Agent]
-    SearchAgent -->|Active Candidates| MatchAgent[Matching Agent]
-    MatchAgent -->|Attribute Scores & Reasons| RankingAgent[Ranking & Decision Agent]
-    RankingAgent -->|Ranked Matches + Explanations| Coordinator
-    Coordinator --> User
-```
-
-1. **Coordinator Agent (`coordinator.py`)**:
-   - Manages the lifecycle of a matching request for any lost item report.
-   - Dispatches tasks to specialized subagents in sequence and aggregates results.
-2. **Search Agent (`search_agent.py`)**:
-   - Efficiently retrieves active candidate found items from the database.
-   - Prevents early false negatives by casting a broad, candidate-level net.
-3. **Matching Agent (`match_agent.py`)**:
-   - Analyzes attribute similarity across 4 dimensions:
-     - **Item Name**: Token set overlap & Levenshtein sequence matching.
-     - **Color Matching**: Keyword normalization and shade overlap.
-     - **Location Overlap**: Place name and token-level proximity.
-     - **Description Context**: Keyword extraction and contextual intersection.
-   - Generates human-explainable bullet points (e.g., *"Shared location: Science Building"*, *"Key description terms matched: sticker, nasa"*).
-4. **Ranking & Decision Agent (`ranking_agent.py`)**:
-   - Applies weighted composite scoring (Name 40%, Location 25%, Color 20%, Description 15%).
-   - Classifies confidence tiers (`High`, `Moderate`, `Low`) and filters noisy low-confidence pairs.
-
-> [!NOTE]
-> Matching outputs are probabilistic similarity scores designed to aid manual identification. The system does not claim medical, legal, or forensic certification.
-
----
-
-## 🚀 Quick Start Guide
+## Getting Started
 
 ### Prerequisites
-- Python 3.10+
-- Node.js 18+ and npm
 
----
+- Python 3.10 or above
+- Node.js and npm
+- Git
 
-### 1. Running the FastAPI Backend
+### Clone the Repository
 
 ```bash
-# Navigate to backend directory
-cd backend
-
-# Install dependencies (if not using existing .venv)
-pip install -r requirements.txt
-
-# Start the FastAPI server
-uvicorn main:app --reload --host 127.0.0.1 --port 8000
+git clone https://github.com/Liriksha196/FindMate-AI.git
+cd FindMate-AI
 ```
 
-- **Interactive API Docs (Swagger UI)**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-- **Health Check**: [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health)
+### Backend Setup
 
----
-
-### 2. Running the React Frontend
-
-In a new terminal:
+Create and activate a virtual environment:
 
 ```bash
-# Navigate to frontend directory
+python -m venv .venv
+```
+
+On Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+Install backend dependencies:
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+Start the FastAPI server:
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+The API documentation can be accessed at:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### Frontend Setup
+
+Open another terminal:
+
+```bash
 cd frontend
-
-# Install packages
 npm install
-
-# Start Vite development server
 npm run dev
 ```
 
-- **Application URL**: [http://localhost:5173](http://localhost:5173)
+Open the local URL displayed by Vite in your browser.
+
+*Note: The frontend-backend integration and complete end-to-end workflow are still under development.*
+
+## Future Enhancements
+
+- Complete React and FastAPI integration.
+- Integrate the Search, Match, Coordinator, and Ranking agents.
+- Implement semantic similarity using text embeddings.
+- Improve candidate retrieval and matching accuracy.
+- Generate understandable explanations for potential matches.
+- Add user authentication and report management.
+- Improve the overall user experience.
+
+## Current Development Status
+
+FindMate AI is an ongoing full-stack development project.
+
+The initial Streamlit prototype has been retained as a legacy version while the project transitions towards a React-based frontend and FastAPI backend.
+
+The intelligent matching and complete agent-based workflow are planned enhancements.
+
+## Author
+
+**Liriksha J.P.**
+
+B.Tech – Information Technology
+
+Velammal College of Engineering and Technology
+
+GitHub: https://github.com/Liriksha196
 
 ---
 
-### 3. Running the Legacy Streamlit Prototype (Backup)
-
-The original Streamlit application remains preserved in `legacy/`:
-
-```bash
-streamlit run legacy/app.py
-```
-
----
-
-## 📡 REST API Reference
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/health` | Service health status |
-| `GET` | `/api/stats` | Counts of lost, found, and total reports |
-| `GET` | `/api/reports` | List all reports (filter with `?report_type=lost\|found`) |
-| `GET` | `/api/reports/{id}` | Get single report by ID |
-| `POST` | `/api/reports/lost` | Submit a lost item report |
-| `POST` | `/api/reports/found` | Submit a found item report |
-| `POST` | `/api/matches/{lost_report_id}` | Trigger multi-agent matching pipeline |
-
----
-
-## 💡 Interview & Presentation Talking Points
-
-1. **Why migrate from Streamlit to FastAPI + React?**
-   - Streamlit reruns the entire Python script on every user interaction, which does not scale for rich interactive user flows.
-   - Decoupling the frontend (React/Vite) from the backend (FastAPI) provides clear separation of concerns, enables independent deployments, optimizes bundle size, and allows mobile or third-party integrations.
-2. **Explainable AI vs. Black-Box Score**:
-   - Users and campus administrators need to know *why* two items are deemed a match. Our multi-agent matching agent generates granular factor breakdowns (e.g. matching keywords, location overlap, color similarity) alongside confidence tiers.
-3. **Database Schema Continuity**:
-   - All existing user records from the original SQLite database were preserved without schema corruption or data loss.
+*FindMate AI – Making Lost Things Find Their Way Home.*
